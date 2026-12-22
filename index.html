@@ -43,6 +43,7 @@ article{position:relative;padding:0 0 20px 30px}
 article::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--link);box-shadow:0 0 0 4px var(--bg)}
 h3{font-size:20px;line-height:1.4;font-weight:600;padding-bottom:5px}article p{color:var(--soft)}
 article>img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
+[data-theme=light] .night,[data-theme=dark] .day{display:none}
 h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;vertical-align:middle}
 @media(max-width:560px){ol>li{grid-template-columns:1fr}ol>li::before{left:5px;top:44px}h2{margin-bottom:6px}article{padding-left:28px}}
 </style>
@@ -63,6 +64,13 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
 <li>
   <h2>2026</h2>
   <div>
+    <article>
+      <h3><img class="icon" src="img/icons/streak-city.svg" width="30" height="30" alt="">Streak City</h3>
+      <p>I wanted to make something that lets people celebrate their place and the effort they put into GitHub. It builds a year of commits into a 3D city, one tower for each day, in any of 16 real cities from Tokyo to Da Nang. Not online yet.</p>
+      <p class="go"><a href="#" class="soon" aria-disabled="true" tabindex="-1">Open Streak City</a></p>
+      <img class="day" src="img/streak-city-day.webp" width="1000" height="625" alt="My year of commits as a small Tokyo by day, on a block of land with the sea around it">
+      <img class="night" src="img/streak-city-night.webp" width="1000" height="625" alt="My year of commits as a small Tokyo at night, on a block of land with the sea around it">
+    </article>
     <article>
       <h3><img class="icon" src="img/icons/kho.svg" width="30" height="30" alt="">kho</h3>
       <p>Security issues in packages and agent skills keep turning up in the AI era, so I wanted one place to handle them, by hand or with an agent. It lists what's installed, what's risky and what fixes it, as a terminal app and as a command line for agents. The name is Vietnamese for storehouse.</p>
