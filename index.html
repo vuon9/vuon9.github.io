@@ -40,8 +40,9 @@ ol>li:last-child::before{display:none}
 h2{font-size:20px;line-height:1.4;font-weight:600;color:var(--link);font-variant-numeric:lining-nums}
 article{position:relative;padding:0 0 20px 30px}
 article::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--link);box-shadow:0 0 0 4px var(--bg)}
-h3{font-size:20px;line-height:1.4;font-weight:600}article p{color:var(--soft)}
-article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
+h3{font-size:20px;line-height:1.4;font-weight:600;padding-bottom:5px}article p{color:var(--soft)}
+article>img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
+h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;vertical-align:middle}
 @media(max-width:560px){ol>li{grid-template-columns:1fr}ol>li::before{left:5px;top:44px}h2{margin-bottom:6px}article{padding-left:28px}}
 </style>
 </head>
@@ -62,13 +63,13 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
   <h2>2026</h2>
   <div>
     <article>
-      <h3>kho</h3>
+      <h3><img class="icon" src="img/icons/kho.svg" width="30" height="30" alt="">kho</h3>
       <p>Every package manager on your machine in one terminal app: what's installed, what's risky, and what fixes it. The name is Vietnamese for storehouse.</p>
       <p class="go"><a href="/kho/">See kho</a><a href="https://github.com/vuon9/kho">Code</a></p>
       <img src="img/kho.webp" width="1000" height="588" alt="The kho terminal app, listing agent skills with details beside them">
     </article>
     <article>
-      <h3>SpotKeep</h3>
+      <h3><img class="icon" src="img/icons/spotkeep.webp" width="30" height="30" alt="">SpotKeep</h3>
       <p>An iPhone app that remembers where you parked, or where you put things. I made it to try building a mobile app with an AI agent, without writing any of the code myself.</p>
       <p class="go"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953">App Store</a></p>
     </article>
@@ -83,17 +84,17 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
   <h2>2025</h2>
   <div>
     <article>
-      <h3>YouTube Listen Mode</h3>
+      <h3><img class="icon" src="img/icons/youtube-listen-mode.webp" width="30" height="30" alt="">YouTube Listen Mode</h3>
       <p>A Chrome extension that turns any YouTube video into audio only.</p>
       <p class="go"><a href="https://chromewebstore.google.com/detail/youtube-listen-mode/pbhfgfcljjildhfdglggpjnahaclpdcj">Add to Chrome</a><a href="https://github.com/vuon9/youtube-listen-mode">Code</a></p>
     </article>
     <article>
-      <h3>Bulk Ops Generator</h3>
+      <h3><img class="icon" src="img/icons/bulk-ops-generator.webp" width="30" height="30" alt="">Bulk Ops Generator</h3>
       <p>A VS Code extension that turns CSV, JSON or a list into bulk commands.</p>
       <p class="go"><a href="https://marketplace.visualstudio.com/items?itemName=Vuong.bulk-ops-generator">Install</a><a href="https://github.com/vuon9/bulk-ops-generator">Code</a></p>
     </article>
     <article>
-      <h3>More Sequel Ace</h3>
+      <h3><img class="icon" src="img/icons/sequel-ace.webp" width="30" height="30" alt="">More Sequel Ace</h3>
       <p>Fixed a crash on newer MariaDB, and added pinning several tables at once and indenting with the tab key.</p>
     </article>
   </div>
@@ -103,7 +104,7 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
   <h2>2024</h2>
   <div>
     <article>
-      <h3>Sequel Ace</h3>
+      <h3><img class="icon" src="img/icons/sequel-ace.webp" width="30" height="30" alt="">Sequel Ace</h3>
       <p>The MySQL and MariaDB app for macOS. After a first fix in late 2023, I worked on JSON formatting, UUID fields and default values.</p>
       <p class="go"><a href="https://github.com/Sequel-Ace/Sequel-Ace/commits?author=vuon9">39 commits from 2023 to 2025</a></p>
     </article>
@@ -125,12 +126,12 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
   <h2>2020</h2>
   <div>
     <article>
-      <h3>Cointop</h3>
+      <h3><img class="icon" src="img/icons/cointop.webp" width="30" height="30" alt="">Cointop</h3>
       <p>A terminal app for tracking cryptocurrencies. I added search by name or symbol and sorting per view, and worked with the team on rebuilding the interface on tcell, which brought mouse support and more colours.</p>
       <p class="go"><a href="https://github.com/cointop-sh/cointop/commits?author=vuon9">23 commits from 2020 to 2022</a><a href="https://github.com/cointop-sh/cointop/pull/232">Interface rebuild</a></p>
     </article>
     <article>
-      <h3>VS Code and Beekeeper Studio</h3>
+      <h3><img class="icon" src="img/icons/vscode.webp" width="30" height="30" alt=""><img class="icon" src="img/icons/beekeeper-studio.webp" width="30" height="30" alt="">VS Code and Beekeeper Studio</h3>
       <p>Fixed the replace box hiding behind autocomplete in VS Code, and added run buttons to the query editor in Beekeeper Studio.</p>
       <p class="go"><a href="https://github.com/microsoft/vscode/pulls?q=author%3Avuon9+is%3Amerged">VS Code</a><a href="https://github.com/beekeeper-studio/beekeeper-studio/pulls?q=author%3Avuon9+is%3Amerged">Beekeeper Studio</a></p>
     </article>
@@ -141,7 +142,7 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
   <h2>2016</h2>
   <div>
     <article>
-      <h3>Dark YouTube</h3>
+      <h3><img class="icon" src="img/icons/dark-youtube.webp" width="30" height="30" alt="">Dark YouTube</h3>
       <p>Small fixes to a Chrome extension that made YouTube dark.</p>
       <p class="go"><a href="https://github.com/georgyangelov/Dark-youtube-plugin-chrome/pulls?q=author%3Avuon9+is%3Amerged">See the changes</a></p>
     </article>
