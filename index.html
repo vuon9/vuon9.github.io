@@ -13,7 +13,7 @@ document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-sc
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10101f);--ink:light-dark(#1c1b3a,#ecebfb);--soft:light-dark(#55537a,#b0aed0);--rule:light-dark(#c9c7ea,#3c3a63);--link:light-dark(#4338ca,#a9a2ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10101f);--ink:light-dark(#1c1b3a,#ecebfb);--soft:light-dark(#55537a,#b0aed0);--rule:light-dark(#c9c7ea,#3c3a63);--link:light-dark(#4338ca,#a9a2ff);--analytics-bg:var(--bg);--analytics-ink:var(--ink);--analytics-line:var(--rule)}
 [data-theme=light]{color-scheme:light}
 [data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -51,7 +51,9 @@ h3{font-size:20px;line-height:1.4;font-weight:600;padding-bottom:5px}article p{c
 article>img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
 h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;vertical-align:middle}
 @media(max-width:560px){ol>li{grid-template-columns:1fr}ol>li::before{left:5px;top:44px}h2{margin-bottom:6px}article{padding-left:28px}}
+.cookies{padding:10px 0;background:none;border:0;color:var(--soft);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 </style>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -161,6 +163,7 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
   </div>
 </li>
 </ol></main>
+<button class="cookies" type="button" data-analytics-choice hidden>Cookies</button>
 </div>
 <script>
 document.querySelector('.theme').onclick = () => {
