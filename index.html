@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vuong Bui</title>
 <meta name="description" content="Vuong Bui builds small tools for the terminal, the browser, the editor and the phone, and contributes to open source.">
+<script>
+// Same saved choice as the kho page. Without one, follow the system.
+try { var saved = localStorage.getItem('theme'); } catch (error) {}
+document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10101f);--ink:light-dark(#1c1b3a,#ecebfb);--soft:light-dark(#55537a,#b0aed0);--rule:light-dark(#c9c7ea,#3c3a63);--link:light-dark(#4338ca,#a9a2ff)}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
@@ -19,6 +26,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Newsreader,Geo
 .page{max-width:760px;margin:auto;padding:clamp(28px,6vw,64px) 20px 56px}
 h1{font-size:34px;line-height:1.15;letter-spacing:-.015em;font-weight:600}
 header p{color:var(--soft);font-size:20px;max-width:32em;margin:8px 0 6px}
+header{position:relative}
+.theme{position:absolute;top:-4px;right:0;min-height:44px;padding:0 0 0 12px;display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--link);font:inherit;font-size:17px;cursor:pointer}
+.theme:hover{text-decoration:underline;text-underline-offset:.2em}
+.theme:focus-visible{outline:2px solid var(--link);border-radius:2px}
+.theme span{display:flex;align-items:center;gap:7px}
+[data-theme=dark] .to-dark,[data-theme=light] .to-light{display:none}
 nav a{display:inline-block;margin-right:18px;padding:6px 0}
 ol{margin-top:36px}
 ol>li{display:grid;grid-template-columns:76px 1fr;position:relative;padding-bottom:20px}
@@ -38,6 +51,10 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
   <h1>Vuong Bui</h1>
   <p>I build small tools for the terminal, the browser, the editor and the phone, mostly in Go, TypeScript and JavaScript.</p>
   <nav><a href="https://github.com/vuon9">GitHub</a><a href="https://www.linkedin.com/in/vuongbq">LinkedIn</a><a href="https://www.codewars.com/users/vuon9">Codewars</a></nav>
+  <button class="theme" type="button">
+    <span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span>
+    <span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</span>
+  </button>
 </header>
 <main><ol>
 
@@ -132,5 +149,12 @@ article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
 </li>
 </ol></main>
 </div>
+<script>
+document.querySelector('.theme').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (error) {}
+};
+</script>
 </body>
 </html>
