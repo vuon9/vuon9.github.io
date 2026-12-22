@@ -24,6 +24,11 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(script);
+    // <button data-track="copy_homebrew"> counts its clicks as an event with that name.
+    addEventListener('click', (event) => {
+      const name = event.target.closest('[data-track]')?.dataset.track;
+      if (name) gtag('event', name);
+    });
   }
 
   function ask() {
