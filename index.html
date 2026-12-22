@@ -1,33 +1,160 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vuong Bui</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.5;
-    }
-    body {
-      max-width: 720px;
-      margin: 48px auto;
-      padding: 0 20px;
-    }
-    a {
-      color: inherit;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vuong Bui</title>
+<meta name="description" content="Vuong Bui builds small tools for the terminal, the browser, the editor and the phone, and contributes to open source.">
+<script>
+// Same saved choice as the kho page. Without one, follow the system.
+try { var saved = localStorage.getItem('theme'); } catch (error) {}
+document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10101f);--ink:light-dark(#1c1b3a,#ecebfb);--soft:light-dark(#55537a,#b0aed0);--rule:light-dark(#c9c7ea,#3c3a63);--link:light-dark(#4338ca,#a9a2ff)}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.go a{display:inline-block;padding:5px 0;margin-right:14px}
+img{display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Newsreader,Georgia,serif}
+.page{max-width:760px;margin:auto;padding:clamp(28px,6vw,64px) 20px 56px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.015em;font-weight:600}
+header p{color:var(--soft);font-size:20px;max-width:32em;margin:8px 0 6px}
+header{position:relative}
+.theme{position:absolute;top:-4px;right:0;min-height:44px;padding:0 0 0 12px;display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--link);font:inherit;font-size:17px;cursor:pointer}
+.theme:hover{text-decoration:underline;text-underline-offset:.2em}
+.theme:focus-visible{outline:2px solid var(--link);border-radius:2px}
+.theme span{display:flex;align-items:center;gap:7px}
+[data-theme=dark] .to-dark,[data-theme=light] .to-light{display:none}
+nav a{display:inline-block;margin-right:18px;padding:6px 0}
+ol{margin-top:36px}
+ol>li{display:grid;grid-template-columns:76px 1fr;position:relative;padding-bottom:20px}
+ol>li::before{content:"";position:absolute;left:81px;top:10px;bottom:-10px;width:2px;background:var(--rule)}
+ol>li:last-child::before{display:none}
+h2{font-size:20px;line-height:1.4;font-weight:600;color:var(--link);font-variant-numeric:lining-nums}
+article{position:relative;padding:0 0 20px 30px}
+article::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--link);box-shadow:0 0 0 4px var(--bg)}
+h3{font-size:20px;line-height:1.4;font-weight:600}article p{color:var(--soft)}
+article img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
+@media(max-width:560px){ol>li{grid-template-columns:1fr}ol>li::before{left:5px;top:44px}h2{margin-bottom:6px}article{padding-left:28px}}
+</style>
 </head>
 <body>
+<div class="page">
+<header>
   <h1>Vuong Bui</h1>
-  <p>App support pages.</p>
-  <ul>
-    <li><a href="/spotkeep/privacy/">SpotKeep Privacy Policy</a></li>
-    <li><a href="/spotkeep/support/">SpotKeep Support</a></li>
-    <li><a href="/theaterly/privacy/">Theaterly Privacy Policy</a></li>
-    <li><a href="/youtube-listen-mode/privacy/">YouTube Listen Mode Privacy Policy</a></li>
-  </ul>
+  <p>I build small tools for the terminal, the browser, the editor and the phone, mostly in Go, TypeScript and JavaScript.</p>
+  <nav><a href="https://github.com/vuon9">GitHub</a><a href="https://www.linkedin.com/in/vuongbq">LinkedIn</a><a href="https://www.codewars.com/users/vuon9">Codewars</a></nav>
+  <button class="theme" type="button">
+    <span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span>
+    <span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</span>
+  </button>
+</header>
+<main><ol>
+
+<li>
+  <h2>2026</h2>
+  <div>
+    <article>
+      <h3>kho</h3>
+      <p>Every package manager on your machine in one terminal app: what's installed, what's risky, and what fixes it. The name is Vietnamese for storehouse.</p>
+      <p class="go"><a href="/kho/">See kho</a><a href="https://github.com/vuon9/kho">Code</a></p>
+      <img src="img/kho.webp" width="1000" height="588" alt="The kho terminal app, listing agent skills with details beside them">
+    </article>
+    <article>
+      <h3>SpotKeep</h3>
+      <p>An iPhone app that remembers where you parked, or where you put things. I made it to try building a mobile app with an AI agent, without writing any of the code myself.</p>
+      <p class="go"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953">App Store</a></p>
+    </article>
+    <article>
+      <h3>Theaterly</h3>
+      <p>A browser extension that makes the video player on a web page bigger. Not released yet.</p>
+    </article>
+  </div>
+</li>
+
+<li>
+  <h2>2025</h2>
+  <div>
+    <article>
+      <h3>YouTube Listen Mode</h3>
+      <p>A Chrome extension that turns any YouTube video into audio only.</p>
+      <p class="go"><a href="https://chromewebstore.google.com/detail/youtube-listen-mode/pbhfgfcljjildhfdglggpjnahaclpdcj">Add to Chrome</a><a href="https://github.com/vuon9/youtube-listen-mode">Code</a></p>
+    </article>
+    <article>
+      <h3>Bulk Ops Generator</h3>
+      <p>A VS Code extension that turns CSV, JSON or a list into bulk commands.</p>
+      <p class="go"><a href="https://marketplace.visualstudio.com/items?itemName=Vuong.bulk-ops-generator">Install</a><a href="https://github.com/vuon9/bulk-ops-generator">Code</a></p>
+    </article>
+    <article>
+      <h3>More Sequel Ace</h3>
+      <p>Fixed a crash on newer MariaDB, and added pinning several tables at once and indenting with the tab key.</p>
+    </article>
+  </div>
+</li>
+
+<li>
+  <h2>2024</h2>
+  <div>
+    <article>
+      <h3>Sequel Ace</h3>
+      <p>The MySQL and MariaDB app for macOS. After a first fix in late 2023, I worked on JSON formatting, UUID fields and default values.</p>
+      <p class="go"><a href="https://github.com/Sequel-Ace/Sequel-Ace/commits?author=vuon9">39 commits from 2023 to 2025</a></p>
+    </article>
+  </div>
+</li>
+
+<li>
+  <h2>2021</h2>
+  <div>
+    <article>
+      <h3>validator</h3>
+      <p>A postcode validator for the Go validation library, then its Vietnamese translations in 2022.</p>
+      <p class="go"><a href="https://github.com/go-playground/validator/pulls?q=author%3Avuon9+is%3Amerged">See the changes</a></p>
+    </article>
+  </div>
+</li>
+
+<li>
+  <h2>2020</h2>
+  <div>
+    <article>
+      <h3>Cointop</h3>
+      <p>A terminal app for tracking cryptocurrencies. I added search by name or symbol and sorting per view, and worked with the team on rebuilding the interface on tcell, which brought mouse support and more colours.</p>
+      <p class="go"><a href="https://github.com/cointop-sh/cointop/commits?author=vuon9">23 commits from 2020 to 2022</a><a href="https://github.com/cointop-sh/cointop/pull/232">Interface rebuild</a></p>
+    </article>
+    <article>
+      <h3>VS Code and Beekeeper Studio</h3>
+      <p>Fixed the replace box hiding behind autocomplete in VS Code, and added run buttons to the query editor in Beekeeper Studio.</p>
+      <p class="go"><a href="https://github.com/microsoft/vscode/pulls?q=author%3Avuon9+is%3Amerged">VS Code</a><a href="https://github.com/beekeeper-studio/beekeeper-studio/pulls?q=author%3Avuon9+is%3Amerged">Beekeeper Studio</a></p>
+    </article>
+  </div>
+</li>
+
+<li>
+  <h2>2016</h2>
+  <div>
+    <article>
+      <h3>Dark YouTube</h3>
+      <p>Small fixes to a Chrome extension that made YouTube dark.</p>
+      <p class="go"><a href="https://github.com/georgyangelov/Dark-youtube-plugin-chrome/pulls?q=author%3Avuon9+is%3Amerged">See the changes</a></p>
+    </article>
+  </div>
+</li>
+</ol></main>
+</div>
+<script>
+document.querySelector('.theme').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (error) {}
+};
+</script>
 </body>
 </html>
