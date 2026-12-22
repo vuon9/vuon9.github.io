@@ -21,6 +21,7 @@ h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 .go a{display:inline-block;padding:5px 0;margin-right:14px}
+.go .soon{color:var(--soft);opacity:.65;text-decoration:none;pointer-events:none}
 img{display:block}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Newsreader,Georgia,serif}
 .page{max-width:760px;margin:auto;padding:clamp(28px,6vw,64px) 20px 56px}
@@ -64,7 +65,7 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
   <div>
     <article>
       <h3><img class="icon" src="img/icons/kho.svg" width="30" height="30" alt="">kho</h3>
-      <p>Every package manager on your machine in one terminal app: what's installed, what's risky, and what fixes it. The name is Vietnamese for storehouse.</p>
+      <p>Security issues in packages and agent skills keep turning up in the AI era, so I wanted one place to handle them, by hand or with an agent. It lists what's installed, what's risky and what fixes it, as a terminal app and as a command line for agents. The name is Vietnamese for storehouse.</p>
       <p class="go"><a href="/kho/">See kho</a><a href="https://github.com/vuon9/kho">Code</a></p>
       <img src="img/kho.webp" width="1000" height="588" alt="The kho terminal app, listing agent skills with details beside them">
     </article>
@@ -74,8 +75,9 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
       <p class="go"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953">App Store</a></p>
     </article>
     <article>
-      <h3>Theaterly</h3>
+      <h3><img class="icon" src="img/icons/theaterly.svg" width="30" height="30" alt="">Theaterly</h3>
       <p>A browser extension that makes the video player on a web page bigger. Not released yet.</p>
+      <p class="go"><a href="#" class="soon" aria-disabled="true" tabindex="-1">Add to Chrome</a></p>
     </article>
   </div>
 </li>
@@ -90,12 +92,8 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
     </article>
     <article>
       <h3><img class="icon" src="img/icons/bulk-ops-generator.webp" width="30" height="30" alt="">Bulk Ops Generator</h3>
-      <p>A VS Code extension that turns CSV, JSON or a list into bulk commands.</p>
+      <p>I had to patch production data a lot, and writing the same command for every row was a pain. This VS Code extension fills one template from CSV, JSON or a list, and gives me all the commands at once.</p>
       <p class="go"><a href="https://marketplace.visualstudio.com/items?itemName=Vuong.bulk-ops-generator">Install</a><a href="https://github.com/vuon9/bulk-ops-generator">Code</a></p>
-    </article>
-    <article>
-      <h3><img class="icon" src="img/icons/sequel-ace.webp" width="30" height="30" alt="">More Sequel Ace</h3>
-      <p>Fixed a crash on newer MariaDB, and added pinning several tables at once and indenting with the tab key.</p>
     </article>
   </div>
 </li>
@@ -105,7 +103,7 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
   <div>
     <article>
       <h3><img class="icon" src="img/icons/sequel-ace.webp" width="30" height="30" alt="">Sequel Ace</h3>
-      <p>The MySQL and MariaDB app for macOS. After a first fix in late 2023, I worked on JSON formatting, UUID fields and default values.</p>
+      <p>The MySQL and MariaDB app for macOS, which I use every day at work. I was bored and wanted something to explore, so I learned my way around its 20-year-old code. I worked on JSON formatting, UUID fields and pinning several tables at once, and fixed a crash on newer MariaDB. It's also some of the last code I wrote without AI.</p>
       <p class="go"><a href="https://github.com/Sequel-Ace/Sequel-Ace/commits?author=vuon9">39 commits from 2023 to 2025</a></p>
     </article>
   </div>
@@ -143,7 +141,7 @@ h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;ver
   <div>
     <article>
       <h3><img class="icon" src="img/icons/dark-youtube.webp" width="30" height="30" alt="">Dark YouTube</h3>
-      <p>Small fixes to a Chrome extension that made YouTube dark.</p>
+      <p>Small fixes to a Chrome extension that made YouTube dark, back when YouTube had no dark mode of its own.</p>
       <p class="go"><a href="https://github.com/georgyangelov/Dark-youtube-plugin-chrome/pulls?q=author%3Avuon9+is%3Amerged">See the changes</a></p>
     </article>
   </div>
