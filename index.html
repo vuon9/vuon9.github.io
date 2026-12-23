@@ -3,174 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vuong Bui | Small tools and open source</title>
-<meta name="description" content="Vuong Bui builds small tools for the terminal, the browser, the editor and the phone, and contributes to open source.">
+<title>Vuong | Small stuff outside of work</title>
+<meta name="description" content="Small stuff Vuong Bui makes outside of work, and a few open source projects Vuong has helped with.">
 <script>
 // Same saved choice as the kho page. Without one, follow the system.
 try { var saved = localStorage.getItem('theme'); } catch (error) {}
 document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10101f);--ink:light-dark(#1c1b3a,#ecebfb);--soft:light-dark(#55537a,#b0aed0);--rule:light-dark(#c9c7ea,#3c3a63);--link:light-dark(#4338ca,#a9a2ff);--analytics-bg:var(--bg);--analytics-ink:var(--ink);--analytics-line:var(--rule)}
+/* Sizes are in rem, so this one line sets how big everything is. */
+html{font-size:112%}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--dim:light-dark(#595959,#a6a6a6);--g:0.5rem;--pad:1.5rem;--analytics-bg:var(--bg);--analytics-ink:var(--ink);--analytics-line:var(--ink);
+  /* One square. Four rows of them fill the height of the window. */
+  --u:clamp(7.375rem,(100vh - 18rem)/4,9.375rem)}
 [data-theme=light]{color-scheme:light}
 [data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-h1,h2,h3,p,ul,ol{margin:0}ul,ol{list-style:none;padding:0}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-.go a{display:inline-block;padding:5px 0;margin-right:14px}
-.go .soon{color:var(--soft);opacity:.65;text-decoration:none;pointer-events:none}
-img{display:block}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Newsreader,Georgia,serif}
-.page{max-width:760px;margin:auto;padding:clamp(28px,6vw,64px) 20px 56px}
-h1{font-size:34px;line-height:1.15;letter-spacing:-.015em;font-weight:600}
-header p{color:var(--soft);font-size:20px;max-width:32em;margin:8px 0 6px}
-header{position:relative}
-.theme{position:absolute;top:-4px;right:0;min-height:44px;padding:0 0 0 12px;display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--link);font:inherit;font-size:17px;cursor:pointer}
-.theme:hover{text-decoration:underline;text-underline-offset:.2em}
-.theme:focus-visible{outline:2px solid var(--link);border-radius:2px}
-.theme span{display:flex;align-items:center;gap:7px}
-.theme svg{margin-top:-6px}
+*{box-sizing:border-box}
+body{margin:0;padding:1.5rem var(--pad) 0.75rem;background:var(--bg);color:var(--ink);font:300 0.8125rem/1.38 "Segoe UI","Helvetica Neue",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:0.1875rem}
+p{margin:0}
+[hidden]{display:none!important}
+svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--ink);padding:0.4375rem 0.75rem;cursor:pointer}
+:is(a,button,.tile):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{position:relative;margin-bottom:1rem}
+header p{font-size:0.875rem}
+nav{display:flex;gap:1rem;margin-top:0.4375rem}
+.theme{position:absolute;top:0;right:0}
+.theme span{display:flex;gap:0.4375rem;align-items:center}
+.theme svg{width:1.125rem;height:1.125rem}
 [data-theme=dark] .to-dark,[data-theme=light] .to-light{display:none}
-nav a{display:inline-block;margin-right:18px;padding:6px 0}
-ol{margin-top:28px}
-ol>li{display:grid;grid-template-columns:76px 1fr;position:relative;padding-bottom:20px}
-ol>li::before{content:"";position:absolute;left:81px;top:10px;bottom:-10px;width:2px;background:var(--rule)}
-ol>li:last-child::before{display:none}
-h2{font-size:20px;line-height:1.4;font-weight:600;color:var(--link);font-variant-numeric:lining-nums}
-article{position:relative;padding:0 0 20px 30px}
-article::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--link);box-shadow:0 0 0 4px var(--bg)}
-.helped::before{box-sizing:border-box;background:var(--bg);border:2.5px solid var(--link)}
-.key{display:flex;gap:22px;margin-top:22px;color:var(--soft);font-size:16px}
-.key span{position:relative;padding-left:20px}
-.key span::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%}
-.key .mine::before{background:var(--link)}
-h3{font-size:20px;line-height:1.4;font-weight:600;padding-bottom:5px}article p{color:var(--soft)}
-article>img{width:min(440px,100%);height:auto;border-radius:8px;margin-top:12px}
-h3 .icon{display:inline-block;width:30px;height:30px;margin:-4px 10px -4px 0;vertical-align:middle}
-@media(max-width:560px){ol>li{grid-template-columns:1fr}ol>li::before{left:5px;top:44px}h2{margin-bottom:6px}article{padding-left:28px}}
-.cookies{padding:10px 0;background:none;border:0;color:var(--soft);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+h1{font-size:2.125rem;font-weight:200;line-height:1.1;margin:0 0 0.5rem}
+h2{font-size:1.125rem;font-weight:300;margin:0 0 0.625rem}
+h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
+
+/* The row scrolls sideways when it does not fit. */
+.groups{display:flex;gap:1.75rem;overflow-x:auto;margin:0 calc(-1*var(--pad));padding:2px var(--pad) 0.25rem;scrollbar-width:none;cursor:grab}
+.groups::-webkit-scrollbar{display:none}
+.drag,.drag *{cursor:grabbing}
+.slider{position:relative;height:1.75rem;margin-top:0.25rem;cursor:pointer;touch-action:none}
+.slider::before{content:"";position:absolute;top:0.8125rem;left:0;right:0;border-top:1px solid var(--dim)}
+.slider i{position:absolute;top:0.5rem;left:0;height:0.6875rem;background:var(--bg);border:1px solid var(--ink)}
+.slider:hover i{background:var(--ink)}
+
+/* Every tile is a square, or two squares side by side. */
+.grid{display:grid;grid-template-columns:repeat(var(--n),var(--u));grid-auto-rows:var(--u);gap:var(--g);grid-auto-flow:dense}
+.tile{position:relative;overflow:hidden;border:1px solid var(--ink);padding:0.75rem;display:flex;flex-direction:column;gap:0.375rem}
+.helped{border-style:dashed}
+.tile:hover{outline:1px solid var(--ink)}
+.w{grid-column:span 2}
+.l{grid-column:span 2;grid-row:span 2}
+.xl{grid-column:span 4;grid-row:span 2;flex-direction:row;gap:0.875rem}
+.xl h3{font-size:1.25rem}
+.xl :is(p,.links){font-size:0.9375rem}
+.xl .extra{color:var(--dim);font-size:0.8125rem}
+.side{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.4375rem}
+.head{display:flex;gap:0.5625rem;align-items:center}
+.ico{width:1.5rem;height:1.5rem;flex:none;object-fit:contain}
+.links{margin-top:auto;display:flex;gap:0.875rem}
+.links a{display:inline-flex;align-items:center;gap:0.3125rem;white-space:nowrap;text-decoration:none}
+.links span{text-decoration:underline;text-underline-offset:0.1875rem}
+.links svg{width:1.0625rem;height:1.0625rem;flex:none}
+.links .soon{color:var(--dim);cursor:default}
+.soon span{text-decoration:none}
+
+/* The story slides up over the picture on hover, tap or focus. */
+.flip{position:relative;overflow:hidden;flex:1;min-height:0}
+.xl .flip{flex:0 0 58%}
+.art{width:100%;height:100%;display:block;object-fit:cover;stroke-width:1}
+.art[src*=kho]{object-position:left top}
+.why{position:absolute;inset:0;background:var(--bg);transform:translateY(101%);transition:transform .25s}
+.xl .why{top:auto;padding:0.625rem 0}
+.tile:is(:hover,:focus-within) .why{transform:none}
+
+.key{display:flex;gap:1.125rem;align-items:center;margin:1rem 0 0.25rem;color:var(--dim)}
+.key span::before{content:"";display:inline-block;width:0.875rem;height:0.875rem;border:1px solid var(--ink);margin-right:0.4375rem;vertical-align:-2px}
+.key .h::before{border-style:dashed}
+.cookies{margin-left:auto;padding:0;border:0;color:var(--dim);text-decoration:underline;text-underline-offset:0.1875rem}
+
+/* Phones and narrow windows: two columns, from top to bottom. */
+@media(max-width:896px){
+  html{font-size:106%}
+  :root{--pad:1rem;--u:min(10rem,(100vw - 2.5rem)/2)}
+  .groups{flex-direction:column;overflow:visible;margin:0;padding:0;cursor:auto}
+  .slider{display:none}
+  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(var(--u),auto)}
+  .l{min-height:calc(2*var(--u) + var(--g))}
+  .xl{grid-column:span 2;grid-row:auto;flex-direction:column;gap:0.375rem}
+  .xl .flip{flex:none;height:11.875rem}
+  .xl .links{margin-top:0.25rem}
+  /* no picture: the story slides over the text instead */
+  .half{grid-row:auto;min-height:0}
+  .half .art,.mini .flip{display:none}
+  .half .flip{position:absolute;inset:2.625rem 0.75rem 2.375rem;pointer-events:none}
+  /* only the icon, name and link: the text slides over them */
+  .mini{grid-column:auto;grid-row:auto;min-height:0;padding:0.6875rem 0.5625rem 0.6875rem 0.6875rem}
+  .mini:last-child{grid-column:span 2}
+  .mini .head{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between}
+  .mini .ico{width:1.75rem;height:1.75rem}
+  .mini h3{font-size:0.8125rem}
+  .mini .what{position:absolute;inset:0;padding:0.6875rem 0.6875rem 1.875rem;background:var(--bg);font-size:0.75rem;line-height:1.32;transform:translateY(101%);transition:transform .25s}
+  .mini:is(:hover,:focus-within) .what{transform:none}
+  .mini .links{z-index:1;font-size:0.75rem}
+  .mini .links a{gap:0.1875rem}
+  .mini .links svg{width:0.8125rem;height:0.8125rem}
+  .key{margin-top:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){.why,.mini .what{transition:none}}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
 <body>
-<div class="page">
+<svg hidden>
+  <symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3.500 3.500 3.500 15.500 0 19M12 2.500c-3.500 3.500-3.500 15.500 0 19"/></symbol>
+  <symbol id="chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M21.200 8H12M4 6.100l4.500 7.900M10.900 21.900l4.600-7.900"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M12 7c-1.500-1-3-1.200-4.500-.600C5.300 7.300 4 10 4.500 13.500 5 17 7 21 9 21c1.200 0 1.800-.700 3-.700s1.800.700 3 .700c1.800 0 3.500-2.800 4.300-5-3.300-1.500-3.300-6-.300-7.800C17.500 6 14.500 5.700 12 7zM12 6.500c0-2.500 1.500-4 3.500-4.500 0 2.500-1.500 4.300-3.500 4.500z"/></symbol>
+  <symbol id="vscode" viewBox="0 0 24 24"><path d="M16 3l5 2.300v13.400L16 21 6.500 12.700 3.500 15 2 14l2.500-2L2 10l1.500-1 3 2.300zM16 8v8l-5-4z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.500 1.500-4.500-2.500-6-3M15 22v-3.900a3.400 3.400 0 0 0-.900-2.600c3.100-.300 6.400-1.500 6.400-7a5.400 5.400 0 0 0-1.500-3.700 5 5 0 0 0-.100-3.800s-1.200-.300-3.900 1.500a13.400 13.400 0 0 0-7 0C5.300.700 4.100 1 4.100 1A5 5 0 0 0 4 4.800a5.400 5.400 0 0 0-1.500 3.700c0 5.500 3.300 6.700 6.400 7a3.400 3.400 0 0 0-.900 2.600V22"/></symbol>
+  <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.500"/><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="13" r="2.500"/><path d="M6 7.500v9M6 7.500c0 4 4 5.500 9.500 5.500"/></symbol>
+</svg>
 <header>
-  <h1>Vuong Bui</h1>
-  <p>I build small tools for the terminal, the browser, the editor and the phone, mostly in Go, TypeScript and JavaScript.</p>
-  <nav><a href="https://github.com/vuon9">GitHub</a><a href="https://www.linkedin.com/in/vuongbq">LinkedIn</a><a href="https://www.codewars.com/users/vuon9">Codewars</a></nav>
+  <h1>Vuong</h1>
+  <p>Small stuff I make outside of work, and a few open source projects I've helped with.</p>
+  <nav><a href="https://github.com/vuon9">GitHub</a><a href="https://www.codewars.com/users/vuon9">Codewars</a><a href="https://www.linkedin.com/in/vuongbq">LinkedIn</a></nav>
   <button class="theme" type="button">
-    <span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span>
-    <span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</span>
+    <span class="to-light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span>
+    <span class="to-dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</span>
   </button>
 </header>
 <main>
-<p class="key"><span class="mine">Made by me</span><span class="helped">Contributed to</span></p>
-<ol>
-
-<li>
-  <h2>2026</h2>
-  <div>
-    <article>
-      <h3><img class="icon" src="img/icons/streak-city.svg" width="30" height="30" alt="">Streak City</h3>
-      <p>I wanted to make something that lets people celebrate their place and the effort they put into GitHub. It builds a year of commits into a 3D city, one tower for each day, in real cities from Tokyo to Ban Me Thuot.</p>
-      <p class="go"><a href="/streak-city/">Open Streak City</a><a href="https://github.com/vuon9/streak-city">Code</a></p>
-      <img src="img/streak-city.webp" width="1000" height="559" alt="My year of commits as a small Ban Me Thuot, on a block of land with coffee fields and a waterfall">
-    </article>
-    <article>
-      <h3><img class="icon" src="img/icons/kho.svg" width="30" height="30" alt="">kho</h3>
-      <p>Security issues in packages and agent skills keep turning up in the AI era, so I wanted one place to handle them, by hand or with an agent. It lists what's installed, what's risky and what fixes it, as a terminal app and as a command line for agents. The name is Vietnamese for storehouse.</p>
-      <p class="go"><a href="/kho/">See kho</a><a href="https://github.com/vuon9/kho">Code</a></p>
-      <img src="img/kho.webp" width="1000" height="588" alt="The kho terminal app, listing agent skills with details beside them">
-    </article>
-    <article>
-      <h3><img class="icon" src="img/icons/spotkeep.webp" width="30" height="30" alt="">SpotKeep</h3>
-      <p>An iPhone app that remembers where you parked, or where you put things. I made it to try building a mobile app with an AI agent, without writing any of the code myself.</p>
-      <p class="go"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953">App Store</a></p>
-    </article>
-    <article>
-      <h3><img class="icon" src="img/icons/theaterly.svg" width="30" height="30" alt="">Theaterly</h3>
-      <p>A browser extension that makes the video player on a web page bigger. Not released yet.</p>
-      <p class="go"><a href="#" class="soon" aria-disabled="true" tabindex="-1">Add to Chrome</a></p>
-    </article>
-  </div>
-</li>
-
-<li>
-  <h2>2025</h2>
-  <div>
-    <article>
-      <h3><img class="icon" src="img/icons/youtube-listen-mode.webp" width="30" height="30" alt="">YouTube Listen Mode</h3>
-      <p>A Chrome extension that turns any YouTube video into audio only.</p>
-      <p class="go"><a href="https://chromewebstore.google.com/detail/youtube-listen-mode/pbhfgfcljjildhfdglggpjnahaclpdcj">Add to Chrome</a><a href="https://github.com/vuon9/youtube-listen-mode">Code</a></p>
-    </article>
-    <article>
-      <h3><img class="icon" src="img/icons/bulk-ops-generator.webp" width="30" height="30" alt="">Bulk Ops Generator</h3>
-      <p>I had to patch production data a lot, and writing the same command for every row was a pain. This VS Code extension fills one template from CSV, JSON or a list, and gives me all the commands at once.</p>
-      <p class="go"><a href="https://marketplace.visualstudio.com/items?itemName=Vuong.bulk-ops-generator">Install</a><a href="https://github.com/vuon9/bulk-ops-generator">Code</a></p>
-    </article>
-  </div>
-</li>
-
-<li>
-  <h2>2024</h2>
-  <div>
-    <article class="helped">
-      <h3><img class="icon" src="img/icons/sequel-ace.webp" width="30" height="30" alt="">Sequel Ace</h3>
-      <p>The MySQL and MariaDB app for macOS, which I use every day at work. I was bored and wanted something to explore, so I learned my way around its 20-year-old code. I worked on JSON formatting, UUID fields and pinning several tables at once, and fixed a crash on newer MariaDB. It's also some of the last code I wrote without AI.</p>
-      <p class="go"><a href="https://github.com/Sequel-Ace/Sequel-Ace/pulls?q=author%3Avuon9+is%3Amerged">30 merged PRs from 2023 to 2025</a></p>
-    </article>
-  </div>
-</li>
-
-<li>
-  <h2>2021</h2>
-  <div>
-    <article class="helped">
-      <h3>validator</h3>
-      <p>A postcode validator for the Go validation library, then its Vietnamese translations in 2022.</p>
-      <p class="go"><a href="https://github.com/go-playground/validator/pulls?q=author%3Avuon9+is%3Amerged">2 merged PRs</a></p>
-    </article>
-  </div>
-</li>
-
-<li>
-  <h2>2020</h2>
-  <div>
-    <article class="helped">
-      <h3><img class="icon" src="img/icons/cointop.webp" width="30" height="30" alt="">Cointop</h3>
-      <p>A terminal app for tracking cryptocurrencies. I added search by name or symbol and sorting per view, and worked with the team on rebuilding the interface on tcell, which brought mouse support and more colours.</p>
-      <p class="go"><a href="https://github.com/cointop-sh/cointop/pulls?q=author%3Avuon9+is%3Amerged">15 merged PRs from 2020 to 2022</a></p>
-    </article>
-    <article class="helped">
-      <h3><img class="icon" src="img/icons/vscode.webp" width="30" height="30" alt=""><img class="icon" src="img/icons/beekeeper-studio.webp" width="30" height="30" alt="">VS Code and Beekeeper Studio</h3>
-      <p>Fixed the replace box hiding behind autocomplete in VS Code, and added run buttons to the query editor in Beekeeper Studio.</p>
-      <p class="go"><a href="https://github.com/microsoft/vscode/pulls?q=author%3Avuon9+is%3Amerged">2 merged PRs in VS Code</a><a href="https://github.com/beekeeper-studio/beekeeper-studio/pulls?q=author%3Avuon9+is%3Amerged">1 in Beekeeper Studio</a></p>
-    </article>
-  </div>
-</li>
-
-<li>
-  <h2>2016</h2>
-  <div>
-    <article class="helped">
-      <h3><img class="icon" src="img/icons/dark-youtube.webp" width="30" height="30" alt="">Dark YouTube</h3>
-      <p>Small fixes to a Chrome extension that made YouTube dark, back when YouTube had no dark mode of its own.</p>
-      <p class="go"><a href="https://github.com/georgyangelov/Dark-youtube-plugin-chrome/pulls?q=author%3Avuon9+is%3Amerged">4 merged PRs</a></p>
-    </article>
-  </div>
-</li>
-</ol></main>
-<button class="cookies" type="button" data-analytics-choice hidden>Cookies</button>
+<div class="groups">
+  <section>
+    <h2>2026</h2>
+    <div class="grid" style="--n:6">
+      <article class="tile xl" tabindex="0">
+        <div class="flip"><img class="art" src="img/streak-city.webp" width="1000" height="559" alt="My year of commits as a small Ban Me Thuot, on a block of land with coffee fields and a waterfall"><p class="why">I wanted something that lets people celebrate their place and the effort they put into GitHub.</p></div>
+        <div class="side">
+          <div class="head"><img class="ico" src="img/icons/streak-city.svg" width="24" height="24" alt=""><h3>Streak City</h3></div>
+          <p class="what">Turns a year of GitHub commits into a 3D city, one tower for each day.</p>
+          <p class="extra">Tokyo, Paris, New York, Da Nang, Ban Me Thuot and more</p>
+          <div class="links"><a href="/streak-city/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/streak-city"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+        </div>
+      </article>
+      <article class="tile xl" tabindex="0">
+        <div class="flip"><img class="art" src="img/kho.webp" width="1000" height="588" alt="The kho terminal app, listing agent skills with details beside them"><p class="why">Security issues keep turning up in the AI era. I wanted one place to handle them, by hand or with an agent.</p></div>
+        <div class="side">
+          <div class="head"><img class="ico" src="img/icons/kho.svg" width="24" height="24" alt=""><h3>kho</h3></div>
+          <p class="what">Shows what's installed, what's risky and what fixes it, for you or your agent. Vietnamese for storehouse.</p>
+          <p class="extra">Homebrew, npm, Go, Docker, agent skills and more</p>
+          <div class="links"><a href="/kho/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/kho"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+        </div>
+      </article>
+      <article class="tile l half" tabindex="0">
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 40l70-10 60 30 114-18M8 84l84-12 40 40M78 30l14 42M138 60l-6 52M138 60l40-52M190 50l14 62M130 52s-18-15-18-27a18 18 0 0 1 36 0c0 12-18 27-18 27z"/><circle cx="130" cy="25" r="6"/></svg><p class="why">To try building an app with an AI agent, with no code written by me.</p></div>
+        <div class="head"><img class="ico" src="img/icons/spotkeep.webp" width="24" height="24" alt=""><h3>SpotKeep</h3></div>
+        <p class="what">An iPhone app that remembers where you parked, or where you put things.</p>
+        <div class="links"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953"><svg aria-hidden="true"><use href="#apple"/></svg><span>Open</span></a></div>
+      </article>
+      <article class="tile l half" tabindex="0">
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 24h244M16 16h2M24 16h2M32 16h2M60 38h140v60H60zM122 58l20 10-20 10zM48 54l-14 14 14 14M212 54l14 14-14 14"/></svg><p class="why">I use split view on a big screen, but many players don't fill the space.</p></div>
+        <div class="head"><img class="ico" src="img/icons/theaterly.svg" width="24" height="24" alt=""><h3>Theaterly</h3></div>
+        <p class="what">Makes the video player on a web page bigger. Not released yet.</p>
+        <div class="links"><a href="#" class="soon" aria-disabled="true" tabindex="-1"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>2025</h2>
+    <div class="grid" style="--n:2">
+      <article class="tile l" tabindex="0">
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 20h80v80H8zM8 40h80M8 60h80M8 80h80M48 20v80M104 60h40M136 52l8 8-8 8M160 24h92M160 42h92M160 60h92M160 78h92M160 96h92"/></svg><p class="why">I had to patch production data a lot, and writing the same command for every row was a pain.</p></div>
+        <div class="head"><img class="ico" src="img/icons/bulk-ops-generator.webp" width="24" height="24" alt=""><h3>Bulk Ops Generator</h3></div>
+        <p class="what">A VS Code extension that turns a list into commands, one for each row.</p>
+        <div class="links"><a href="https://marketplace.visualstudio.com/items?itemName=Vuong.bulk-ops-generator"><svg aria-hidden="true"><use href="#vscode"/></svg><span>Open</span></a><a href="https://github.com/vuon9/bulk-ops-generator"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+      </article>
+      <article class="tile l half" tabindex="0">
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M20 60h8M36 48v24M48 36v48M60 52v16M72 28v64M84 44v32M96 54v12M108 38v44M120 20v80M132 40v40M144 52v16M156 32v56M168 46v28M180 24v72M192 50v20M204 40v40M216 54v12M228 46v28M240 60h8"/></svg><p class="why">The first browser extension I made, for the times my internet was slow.</p></div>
+        <div class="head"><img class="ico" src="img/icons/youtube-listen-mode.webp" width="24" height="24" alt=""><h3>YouTube Listen Mode</h3></div>
+        <p class="what">A Chrome extension that turns any YouTube video into audio only.</p>
+        <div class="links"><a href="https://chromewebstore.google.com/detail/youtube-listen-mode/pbhfgfcljjildhfdglggpjnahaclpdcj"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a><a href="https://github.com/vuon9/youtube-listen-mode"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>2016 to 2024</h2>
+    <div class="grid" style="--n:4">
+      <article class="tile l helped" tabindex="0">
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM70 8v104M70 28h182M70 49h182M70 70h182M70 91h182M130 8v104M190 8v104M18 24h38M18 40h30M18 56h42M18 72h26M18 88h36"/></svg><p class="why">I use it every day at work. I was bored, so I learned my way around its 20-year-old code. It's some of the last code I wrote without AI.</p></div>
+        <div class="head"><img class="ico" src="img/icons/sequel-ace.webp" width="24" height="24" alt=""><h3>Sequel Ace</h3></div>
+        <p class="what">The MySQL and MariaDB app for macOS. I worked on JSON formatting, UUID fields and pinned tables.</p>
+        <div class="links"><a href="https://github.com/Sequel-Ace/Sequel-Ace/pulls?q=author%3Avuon9+is%3Amerged"><svg aria-hidden="true"><use href="#merge"/></svg><span>30 merged PRs</span></a></div>
+      </article>
+      <article class="tile l helped mini" tabindex="0">
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 28h244M8 84h244M18 78l28-14 24 6 30-28 26 12 34-20 26 10 48-10M18 18h30M60 18h20M92 18h26M18 98h40M74 98h28M118 98h34M168 98h22"/></svg></div>
+        <div class="head"><img class="ico" src="img/icons/cointop.webp" width="24" height="24" alt=""><h3>cointop-sh/<wbr>cointop</h3></div>
+        <p class="what">Search, sorting and a rebuilt interface for a crypto app.</p>
+        <div class="links"><a href="https://github.com/cointop-sh/cointop/pulls?q=author%3Avuon9+is%3Amerged"><svg aria-hidden="true"><use href="#merge"/></svg><span>15 merged PRs</span></a></div>
+      </article>
+      <article class="tile w helped mini" tabindex="0">
+        <div class="head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><h3>go-playground/<wbr>validator</h3></div>
+        <p class="what">Postcode checks and Vietnamese messages for a Go library.</p>
+        <div class="links"><a href="https://github.com/go-playground/validator/pulls?q=author%3Avuon9+is%3Amerged"><svg aria-hidden="true"><use href="#merge"/></svg><span>2 merged PRs</span></a></div>
+      </article>
+      <article class="tile w helped mini" tabindex="0">
+        <div class="head"><img class="ico" src="img/icons/vscode.webp" width="24" height="24" alt=""><h3>VS Code</h3></div>
+        <p class="what">Fixed the replace box hiding behind autocomplete.</p>
+        <div class="links"><a href="https://github.com/microsoft/vscode/pulls?q=author%3Avuon9+is%3Amerged"><svg aria-hidden="true"><use href="#merge"/></svg><span>2 merged PRs</span></a></div>
+      </article>
+      <article class="tile w helped mini" tabindex="0">
+        <div class="head"><img class="ico" src="img/icons/beekeeper-studio.webp" width="24" height="24" alt=""><h3>Beekeeper Studio</h3></div>
+        <p class="what">Added run buttons to the query editor.</p>
+        <div class="links"><a href="https://github.com/beekeeper-studio/beekeeper-studio/pulls?q=author%3Avuon9+is%3Amerged"><svg aria-hidden="true"><use href="#merge"/></svg><span>1 merged PR</span></a></div>
+      </article>
+      <article class="tile w helped mini" tabindex="0">
+        <div class="head"><img class="ico" src="img/icons/dark-youtube.webp" width="24" height="24" alt=""><h3>Dark YouTube</h3></div>
+        <p class="what">Small fixes, from before YouTube had a dark mode.</p>
+        <div class="links"><a href="https://github.com/georgyangelov/Dark-youtube-plugin-chrome/pulls?q=author%3Avuon9+is%3Amerged"><svg aria-hidden="true"><use href="#merge"/></svg><span>4 merged PRs</span></a></div>
+      </article>
+    </div>
+  </section>
 </div>
+<div class="slider" aria-hidden="true" hidden><i></i></div>
+</main>
+<footer class="key"><span>Made by me</span><span class="h">Contributed to</span><button class="cookies" type="button" data-analytics-choice hidden>Cookies</button></footer>
 <script>
 document.querySelector('.theme').onclick = () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (error) {}
 };
+document.querySelector('.soon').onclick = (event) => event.preventDefault();
+
+// Drag the row with the mouse and let it glide. The slider shows the place and can be dragged too.
+const row = document.querySelector('.groups'), slider = document.querySelector('.slider'), box = slider.firstChild;
+let glide;
+
+function place() {
+  const hidden = row.scrollWidth - row.clientWidth;
+  slider.hidden = hidden < 2;
+  const width = slider.clientWidth * row.clientWidth / row.scrollWidth;
+  box.style.width = width + 'px';
+  box.style.transform = `translateX(${(slider.clientWidth - width) * row.scrollLeft / hidden}px)`;
+}
+row.onscroll = place;
+onresize = place;
+place();
+
+function drag(element, move, end) {
+  element.addEventListener('pointerdown', (down) => {
+    if (down.button || slider.hidden || (element === row && down.pointerType !== 'mouse')) return;
+    cancelAnimationFrame(glide);
+    let x = down.clientX, time = down.timeStamp, speed = 0, distance = 0;
+    const follow = (event) => {
+      const step = event.clientX - x;
+      distance += Math.abs(step);
+      speed = .7 * step / Math.max(event.timeStamp - time, 1) + .3 * speed;
+      x = event.clientX;
+      time = event.timeStamp;
+      if (distance > 4) row.classList.add('drag');
+      move(step);
+    };
+    const noClick = (event) => { event.preventDefault(); event.stopPropagation(); };
+    const stop = (event) => {
+      removeEventListener('pointermove', follow);
+      removeEventListener('pointerup', stop);
+      removeEventListener('pointercancel', stop);
+      row.classList.remove('drag');
+      if (distance > 4) {
+        // Letting go over a link must not open it.
+        addEventListener('click', noClick, true);
+        setTimeout(() => removeEventListener('click', noClick, true));
+      }
+      if (end && event.timeStamp - time < 60) end(speed);
+    };
+    addEventListener('pointermove', follow);
+    addEventListener('pointerup', stop);
+    addEventListener('pointercancel', stop);
+  });
+}
+drag(row, (step) => row.scrollLeft -= step, (speed) => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let last = performance.now(), left = row.scrollLeft;
+  const step = (now) => {
+    left -= speed * (now - last);
+    speed *= .996 ** (now - last);
+    last = now;
+    row.scrollLeft = left;
+    if (Math.abs(speed) > .02) glide = requestAnimationFrame(step);
+  };
+  glide = requestAnimationFrame(step);
+});
+drag(slider, (step) => row.scrollLeft += step * row.scrollWidth / row.clientWidth);
+row.addEventListener('wheel', () => cancelAnimationFrame(glide), { passive: true });
+row.onmousedown = (event) => { if (!slider.hidden) event.preventDefault(); }; // no text selection while dragging
+row.ondragstart = () => false;
 </script>
 </body>
 </html>
