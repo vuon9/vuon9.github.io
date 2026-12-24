@@ -64,8 +64,6 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
 .links a{display:inline-flex;align-items:center;gap:0.3125rem;white-space:nowrap;text-decoration:none}
 .links span{text-decoration:underline;text-underline-offset:0.1875rem}
 .links svg{width:1.0625rem;height:1.0625rem;flex:none}
-.links .soon{color:var(--dim);cursor:default}
-.soon span{text-decoration:none}
 
 /* The story slides up over the picture on hover, tap or focus. */
 .flip{position:relative;overflow:hidden;flex:1;min-height:0}
@@ -163,8 +161,8 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
       <article class="tile l half" tabindex="0">
         <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 24h244M16 16h2M24 16h2M32 16h2M60 38h140v60H60zM122 58l20 10-20 10zM48 54l-14 14 14 14M212 54l14 14-14 14"/></svg><p class="why">I use split view on a big screen, but many players don't fill the space.</p></div>
         <div class="head"><img class="ico" src="img/icons/theaterly.svg" width="24" height="24" alt=""><h3>Theaterly</h3></div>
-        <p class="what">Makes the video player on a web page bigger. Not released yet.</p>
-        <div class="links"><a href="#" class="soon" aria-disabled="true" tabindex="-1"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a></div>
+        <p class="what">A Chrome extension that makes the video player on a web page bigger.</p>
+        <div class="links"><a href="https://chromewebstore.google.com/detail/theaterly/ikciejjijeegjfhhfpbbkfmajocnjhcm"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a></div>
       </article>
     </div>
   </section>
@@ -232,7 +230,6 @@ document.querySelector('.theme').onclick = () => {
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (error) {}
 };
-document.querySelector('.soon').onclick = (event) => event.preventDefault();
 
 // Drag the row with the mouse and let it glide. The slider shows the place and can be dragged too.
 const row = document.querySelector('.groups'), slider = document.querySelector('.slider'), box = slider.firstChild;
