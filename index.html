@@ -55,19 +55,19 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
 .l{grid-column:span 2;grid-row:span 2}
 .xl{grid-column:span 4;grid-row:span 2;flex-direction:row;gap:0.875rem}
 .xl h3{font-size:1.25rem}
-.xl :is(p,.links){font-size:0.9375rem}
+.xl p{font-size:0.9375rem}
 .xl .extra{color:var(--dim);font-size:0.8125rem}
 .side{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.4375rem}
 .head{display:flex;gap:0.5625rem;align-items:center}
 .ico{width:1.5rem;height:1.5rem;flex:none;object-fit:contain}
-.links{margin-top:auto;display:flex;gap:0.875rem}
+.links{margin-top:auto;display:flex;gap:0.625rem}
 .links a{display:inline-flex;align-items:center;gap:0.3125rem;white-space:nowrap;text-decoration:none}
 .links span{text-decoration:underline;text-underline-offset:0.1875rem}
 .links svg{width:1.0625rem;height:1.0625rem;flex:none}
 
 /* The story slides up over the picture on hover, tap or focus. */
 .flip{position:relative;overflow:hidden;flex:1;min-height:0}
-.xl .flip{flex:0 0 58%}
+.xl .flip{flex:0 0 55%}
 .art{width:100%;height:100%;display:block;object-fit:cover;stroke-width:1}
 .art[src*=kho]{object-position:left top}
 .why{position:absolute;inset:0;background:var(--bg);transform:translateY(101%);transition:transform .25s}
@@ -117,6 +117,7 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
   <symbol id="chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M21.200 8H12M4 6.100l4.500 7.900M10.900 21.900l4.600-7.900"/></symbol>
   <symbol id="apple" viewBox="0 0 24 24"><path d="M12 7c-1.500-1-3-1.200-4.500-.600C5.300 7.300 4 10 4.500 13.500 5 17 7 21 9 21c1.200 0 1.800-.700 3-.700s1.800.700 3 .700c1.800 0 3.500-2.800 4.300-5-3.300-1.500-3.300-6-.300-7.800C17.500 6 14.500 5.700 12 7zM12 6.500c0-2.500 1.500-4 3.500-4.500 0 2.500-1.500 4.300-3.500 4.500z"/></symbol>
   <symbol id="vscode" viewBox="0 0 24 24"><path d="M16 3l5 2.300v13.400L16 21 6.500 12.700 3.500 15 2 14l2.500-2L2 10l1.500-1 3 2.300zM16 8v8l-5-4z"/></symbol>
+  <symbol id="youtube" viewBox="0 0 24 24"><rect x="1.500" y="5" width="21" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
   <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.500 1.500-4.500-2.500-6-3M15 22v-3.900a3.400 3.400 0 0 0-.900-2.600c3.100-.300 6.400-1.500 6.400-7a5.400 5.400 0 0 0-1.500-3.700 5 5 0 0 0-.100-3.800s-1.200-.300-3.900 1.500a13.400 13.400 0 0 0-7 0C5.300.700 4.100 1 4.100 1A5 5 0 0 0 4 4.800a5.400 5.400 0 0 0-1.500 3.700c0 5.500 3.300 6.700 6.400 7a3.400 3.400 0 0 0-.900 2.600V22"/></symbol>
   <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.500"/><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="13" r="2.500"/><path d="M6 7.500v9M6 7.500c0 4 4 5.500 9.500 5.500"/></symbol>
 </svg>
@@ -140,7 +141,7 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
           <div class="head"><img class="ico" src="img/icons/streak-city.svg" width="24" height="24" alt=""><h3>Streak City</h3></div>
           <p class="what">Turns a year of GitHub commits into a 3D city, one tower for each day.</p>
           <p class="extra">Tokyo, Paris, New York, Da Nang, Ban Me Thuot and more</p>
-          <div class="links"><a href="/streak-city/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/streak-city"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+          <div class="links"><a href="/streak-city/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/streak-city"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a><a href="https://youtu.be/iFg2ERwXkUs"><svg aria-hidden="true"><use href="#youtube"/></svg><span>Video</span></a></div>
         </div>
       </article>
       <article class="tile xl" tabindex="0">
@@ -149,7 +150,7 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
           <div class="head"><img class="ico" src="img/icons/kho.svg" width="24" height="24" alt=""><h3>kho</h3></div>
           <p class="what">Shows what's installed, what's risky and what fixes it, for you or your agent. Vietnamese for storehouse.</p>
           <p class="extra">Homebrew, npm, Go, Docker, agent skills and more</p>
-          <div class="links"><a href="/kho/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/kho"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+          <div class="links"><a href="/kho/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/kho"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a><a href="https://youtu.be/dp_Kl_iFPrc"><svg aria-hidden="true"><use href="#youtube"/></svg><span>Video</span></a></div>
         </div>
       </article>
       <article class="tile l half" tabindex="0">
@@ -162,7 +163,7 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
         <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 24h244M16 16h2M24 16h2M32 16h2M60 38h140v60H60zM122 58l20 10-20 10zM48 54l-14 14 14 14M212 54l14 14-14 14"/></svg><p class="why">I use split view on a big screen, but many players don't fill the space.</p></div>
         <div class="head"><img class="ico" src="img/icons/theaterly.svg" width="24" height="24" alt=""><h3>Theaterly</h3></div>
         <p class="what">A Chrome extension that makes the video player on a web page bigger.</p>
-        <div class="links"><a href="https://chromewebstore.google.com/detail/theaterly/ikciejjijeegjfhhfpbbkfmajocnjhcm"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a></div>
+        <div class="links"><a href="https://chromewebstore.google.com/detail/theaterly/ikciejjijeegjfhhfpbbkfmajocnjhcm"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a><a href="https://youtu.be/trd2X-bb_Yw"><svg aria-hidden="true"><use href="#youtube"/></svg><span>Video</span></a></div>
       </article>
     </div>
   </section>
