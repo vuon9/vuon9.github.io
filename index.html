@@ -69,7 +69,7 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
 .flip{position:relative;overflow:hidden;flex:1;min-height:0}
 .xl .flip{flex:0 0 55%}
 .art{width:100%;height:100%;display:block;object-fit:cover;stroke-width:1}
-.art:is([src*=kho],[src*=rime]){object-position:left top}
+.art[src*=kho]{object-position:left top}
 .why{position:absolute;inset:0;background:var(--bg);transform:translateY(101%);transition:transform .25s}
 .xl .why{top:auto;padding:0.625rem 0}
 .tile:is(:hover,:focus-within) .why{transform:none}
@@ -136,12 +136,12 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
     <h2>2026</h2>
     <div class="grid" style="--n:8">
       <article class="tile xl" tabindex="0">
-        <div class="flip"><img class="art" src="img/streak-city.webp" width="1000" height="559" alt="My year of commits as a small Ban Me Thuot, on a block of land with coffee fields and a waterfall"><p class="why">I wanted something that lets people celebrate their place and the effort they put into GitHub.</p></div>
+        <div class="flip"><img class="art" src="img/rime.webp" width="1200" height="706" alt="A command palette in dark frosted glass, open over an app"><p class="why">Each of my Go apps took too long to give a decent interface. I wanted one set of parts for all of them.</p></div>
         <div class="side">
-          <div class="head"><img class="ico" src="img/icons/streak-city.svg" width="24" height="24" alt=""><h3>Streak City</h3></div>
-          <p class="what">Turns a year of GitHub commits into a 3D city, one tower for each day.</p>
-          <p class="extra">Tokyo, Paris, New York, Da Nang, Ban Me Thuot and more</p>
-          <div class="links"><a href="/streak-city/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/streak-city"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a><a href="https://youtu.be/iFg2ERwXkUs"><svg aria-hidden="true"><use href="#youtube"/></svg><span>Video</span></a></div>
+          <div class="head"><img class="ico" src="img/icons/rime.svg" width="24" height="24" alt=""><h3>rime</h3></div>
+          <p class="what">Frosted glass controls for desktop apps in Go. Try them all in the browser.</p>
+          <p class="extra">Agent chat, command palette, forms, tables, alerts and more</p>
+          <div class="links"><a href="https://rimeui.dev/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/rime"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
         </div>
       </article>
       <article class="tile xl" tabindex="0">
@@ -154,16 +154,16 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
         </div>
       </article>
       <article class="tile l" tabindex="0">
-        <div class="flip"><img class="art" src="img/rime.webp" width="1000" height="500" alt="A command palette in dark frosted glass, listing the pages of an app"><p class="why">Each of my Go apps took too long to give a decent interface. I wanted one set of parts for all of them.</p></div>
-        <div class="head"><img class="ico" src="img/icons/rime.svg" width="24" height="24" alt=""><h3>rime</h3></div>
-        <p class="what">Frosted glass controls for desktop apps in Go. Try them all in the browser.</p>
-        <div class="links"><a href="https://rimeui.dev/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/rime"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a></div>
+        <div class="flip"><img class="art" src="img/streak-city.webp" width="1000" height="559" alt="My year of commits as a small Ban Me Thuot, on a block of land with coffee fields and a waterfall"><p class="why">I wanted something that lets people celebrate their place and the effort they put into GitHub.</p></div>
+        <div class="head"><img class="ico" src="img/icons/streak-city.svg" width="24" height="24" alt=""><h3>Streak City</h3></div>
+        <p class="what">Turns a year of GitHub commits into a 3D city, one tower for each day.</p>
+        <div class="links"><a href="/streak-city/"><svg aria-hidden="true"><use href="#web"/></svg><span>Open</span></a><a href="https://github.com/vuon9/streak-city"><svg aria-hidden="true"><use href="#github"/></svg><span>Source</span></a><a href="https://youtu.be/iFg2ERwXkUs"><svg aria-hidden="true"><use href="#youtube"/></svg><span>Video</span></a></div>
       </article>
       <article class="tile l half" tabindex="0">
-        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 40l70-10 60 30 114-18M8 84l84-12 40 40M78 30l14 42M138 60l-6 52M138 60l40-52M190 50l14 62M130 52s-18-15-18-27a18 18 0 0 1 36 0c0 12-18 27-18 27z"/><circle cx="130" cy="25" r="6"/></svg><p class="why">To try building an app with an AI agent, with no code written by me.</p></div>
-        <div class="head"><img class="ico" src="img/icons/spotkeep.webp" width="24" height="24" alt=""><h3>SpotKeep</h3></div>
-        <p class="what">An iPhone app that remembers where you parked, or where you put things.</p>
-        <div class="links"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953"><svg aria-hidden="true"><use href="#apple"/></svg><span>Open</span></a></div>
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM24 28h64v64H24zM104 30h120v14H104zM104 54h96v10H104zM104 74h72v10H104zM104 94h42v8H104z"/></svg><p class="why">I wanted a fast, local place for the things I look up all the time.</p></div>
+        <div class="head"><img class="ico" src="img/icons/shelf.png" width="24" height="24" alt=""><h3>Shelf</h3></div>
+        <p class="what">A macOS quick-reference library with native previews, pinning and Open With.</p>
+        <div class="links"><a href="/shelf/support/"><svg aria-hidden="true"><use href="#web"/></svg><span>Support</span></a><a href="/shelf/privacy/"><svg aria-hidden="true"><use href="#web"/></svg><span>Privacy</span></a></div>
       </article>
       <article class="tile l half" tabindex="0">
         <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 24h244M16 16h2M24 16h2M32 16h2M60 38h140v60H60zM122 58l20 10-20 10zM48 54l-14 14 14 14M212 54l14 14-14 14"/></svg><p class="why">I use split view on a big screen, but many players don't fill the space.</p></div>
@@ -172,10 +172,10 @@ h3{font-size:0.9375rem;font-weight:400;line-height:1.2;margin:0}
         <div class="links"><a href="https://chromewebstore.google.com/detail/theaterly/ikciejjijeegjfhhfpbbkfmajocnjhcm"><svg aria-hidden="true"><use href="#chrome"/></svg><span>Open</span></a><a href="https://youtu.be/trd2X-bb_Yw"><svg aria-hidden="true"><use href="#youtube"/></svg><span>Video</span></a></div>
       </article>
       <article class="tile l half" tabindex="0">
-        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM24 28h64v64H24zM104 30h120v14H104zM104 54h96v10H104zM104 74h72v10H104zM104 94h42v8H104z"/></svg><p class="why">I wanted a fast, local place for the things I look up all the time.</p></div>
-        <div class="head"><img class="ico" src="img/icons/shelf.png" width="24" height="24" alt=""><h3>Shelf</h3></div>
-        <p class="what">A macOS quick-reference library with native previews, pinning and Open With.</p>
-        <div class="links"><a href="/shelf/support/"><svg aria-hidden="true"><use href="#web"/></svg><span>Support</span></a><a href="/shelf/privacy/"><svg aria-hidden="true"><use href="#web"/></svg><span>Privacy</span></a></div>
+        <div class="flip"><svg class="art" viewBox="0 0 260 120" aria-hidden="true"><path d="M8 8h244v104H8zM8 40l70-10 60 30 114-18M8 84l84-12 40 40M78 30l14 42M138 60l-6 52M138 60l40-52M190 50l14 62M130 52s-18-15-18-27a18 18 0 0 1 36 0c0 12-18 27-18 27z"/><circle cx="130" cy="25" r="6"/></svg><p class="why">To try building an app with an AI agent, with no code written by me.</p></div>
+        <div class="head"><img class="ico" src="img/icons/spotkeep.webp" width="24" height="24" alt=""><h3>SpotKeep</h3></div>
+        <p class="what">An iPhone app that remembers where you parked, or where you put things.</p>
+        <div class="links"><a href="https://apps.apple.com/vn/app/spotkeep/id6772413953"><svg aria-hidden="true"><use href="#apple"/></svg><span>Open</span></a></div>
       </article>
     </div>
   </section>
