@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sotto Support</title>
+  <title>VoxLens Support</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -24,8 +24,8 @@
   </style>
 </head>
 <body>
-  <h1>Sotto Support</h1>
-  <p>Sotto is a macOS menu bar app that shows live, translated subtitles over any video.</p>
+  <h1>VoxLens Support</h1>
+  <p>VoxLens is a macOS menu bar app that shows live, translated subtitles over any video.</p>
 
   <h2>Contact</h2>
   <p>For support, questions, bug reports, or privacy requests, email:</p>
@@ -34,31 +34,47 @@
   <ul>
     <li>Your Mac model</li>
     <li>Your macOS version</li>
-    <li>The Sotto version</li>
+    <li>The VoxLens version</li>
     <li>A short description of what happened</li>
   </ul>
 
   <h2>Common Questions</h2>
 
-  <h3>What Does Sotto Need?</h3>
+  <h3>What Does VoxLens Need?</h3>
   <p>A Mac with Apple silicon and macOS 26 or later.</p>
 
   <h3>How Do I Start Subtitles?</h3>
-  <p>Click the Sotto icon in the menu bar and start listening, or press <code>⇧⌘L</code>. Press <code>⌥⌘O</code> to show or hide the subtitles.</p>
+  <p>Click the VoxLens icon in the menu bar and start listening, or press <code>⇧⌘L</code>. Press <code>⌥⌘O</code> to show or hide the subtitles.</p>
 
-  <h3>Why Does Sotto Ask For Permission To Record Audio?</h3>
+  <h3>Why Does VoxLens Ask For Permission To Record Audio?</h3>
   <p>It needs to hear the sound your Mac plays to make subtitles from it. The sound is not saved.</p>
 
   <h3>No Subtitles Appear. What Can I Do?</h3>
-  <p>Check that the video has sound and that Sotto is allowed under System Settings, Privacy &amp; Security, Screen &amp; System Audio Recording. Some protected streams give no sound to other apps, so Sotto can't subtitle them.</p>
+  <p>Check that the video has sound and that VoxLens is allowed under System Settings, Privacy &amp; Security, Screen &amp; System Audio Recording. Some protected streams give no sound to other apps, so VoxLens can't subtitle them.</p>
+
+  <h3>Which Engines Does VoxLens Support?</h3>
+  <p>VoxLens uses one speech engine and one translation engine at a time. You can switch engines in Settings.</p>
+  <p>Speech engines:</p>
+  <ul>
+    <li><strong>tinyasr</strong> is built into VoxLens and is on by default. It works on your Mac. English, Russian, Ukrainian, and Vietnamese come with the app. Other speech languages are downloads of 30 to 40 MB each.</li>
+    <li><strong>Apple Speech</strong> is part of macOS. It works on your Mac and gets a language when you first use it.</li>
+    <li><strong>Whisper or any OpenAI-compatible speech server</strong> that you add. It can run on your Mac or on another machine over HTTPS.</li>
+  </ul>
+  <p>Translation engines:</p>
+  <ul>
+    <li><strong>Apple Translation</strong> is part of macOS and is on by default. It works on your Mac. The choice of languages depends on Apple.</li>
+    <li><strong>DeepL</strong>, with your own API key.</li>
+    <li><strong>A language model through an OpenAI-compatible API.</strong> VoxLens has presets for Ollama and LM Studio on your Mac, and for OpenAI, Claude, Gemini, and OpenRouter online. You can also add your own compatible server.</li>
+  </ul>
+  <p>The words and translations come from the engine you choose, not from VoxLens itself. We keep VoxLens and its supported engines up to date and look for better local options. If you already have a stronger speech or translation server, add it in Settings and switch to it.</p>
 
   <h3>Why Is A Language Missing?</h3>
-  <p>English, Russian, Ukrainian, and Vietnamese speech come with Sotto. Other speech languages are downloads of 30 to 40 MB each. Translation on your Mac uses Apple's language downloads, and the choice of languages depends on Apple.</p>
+  <p>tinyasr comes with English, Russian, Ukrainian, and Vietnamese. Other speech languages are downloads of 30 to 40 MB each. Translation on your Mac uses Apple's language downloads, and the choice of languages depends on Apple.</p>
 
   <h3>Why Are Some Words Wrong?</h3>
-  <p>Loud music, strong accents, and names are hard to recognize. Choosing the spoken language yourself instead of Auto can help.</p>
+  <p>The words and translations come from the engine you chose. Loud music, strong accents, and names are hard to recognize. Choosing the spoken language yourself instead of Auto can help. You can also add a stronger speech or translation server in Settings and switch to it.</p>
 
-  <h3>Does Sotto Send My Data Anywhere?</h3>
+  <h3>Does VoxLens Send My Data Anywhere?</h3>
   <p>Only if you connect a server or an online service yourself and agree. The privacy policy explains what each one receives.</p>
 
   <h2>Privacy Policy</h2>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sotto Privacy Policy</title>
+  <title>VoxLens Privacy Policy</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -24,19 +24,28 @@
   </style>
 </head>
 <body>
-  <h1>Sotto Privacy Policy</h1>
-  <p>Last updated: 2026-12-30</p>
+  <h1>VoxLens Privacy Policy</h1>
+  <p>Last updated: 2026-12-31</p>
 
-  <p>Sotto is a macOS app that shows live, translated subtitles over any video. Its developer collects nothing about you. Sound is handled on your Mac unless you connect a server or an online service yourself.</p>
+  <p>VoxLens is a macOS app that shows live, translated subtitles over any video. Its developer collects nothing about you. Sound is handled on your Mac unless you connect a server or an online service yourself.</p>
 
   <h2>Sound And Subtitles</h2>
-  <p>Sotto listens to your Mac's sound only while you use it to make subtitles. The sound and the subtitles stay in memory and are not saved. Speech recognition and translation run on your Mac by default.</p>
+  <p>VoxLens listens to your Mac's sound only while you use it to make subtitles. The sound and the subtitles stay in memory and are not saved. Speech recognition and translation run on your Mac by default. tinyasr is the default speech engine and Apple Translation is the default translation engine. You can choose another engine in Settings.</p>
+
+  <h2>Engines You Choose</h2>
+  <p>VoxLens supports these engines today:</p>
+  <ul>
+    <li><strong>Speech:</strong> tinyasr (built in), Apple Speech, or a Whisper or OpenAI-compatible speech server that you add.</li>
+    <li><strong>Translation:</strong> Apple Translation, DeepL, or a language model through an OpenAI-compatible API, such as Ollama, LM Studio, OpenAI, Claude, Gemini, OpenRouter, or your own server.</li>
+  </ul>
+  <p>The words and translations come from the engine you choose. The local engines run on your Mac. A server or online service that you add receives data as described below.</p>
 
   <h2>Services You Connect</h2>
-  <p>You can choose to use a speech server or a translation service. Sotto asks for your permission first and names the service. If you do not allow it, Sotto uses Apple's speech recognition or translation on your Mac.</p>
+  <p>You can choose to use a speech server or a translation service. VoxLens asks for your permission first and names the service. If you do not allow it, VoxLens uses its built-in default in its place: tinyasr for speech and Apple Translation for translation, on your Mac.</p>
   <ul>
     <li>A speech server that you add receives the sound of the speech.</li>
-    <li>A translation service, such as DeepL, OpenAI, Anthropic, Google, or OpenRouter, receives the words to translate. It may also receive up to three earlier subtitles, so that the translation fits the context.</li>
+    <li>A translation service, such as DeepL, OpenAI, Anthropic Claude, Google Gemini, or OpenRouter, receives the words to translate. It may also receive up to three earlier subtitles, so that the translation fits the context.</li>
+    <li>A language model that you run on your Mac, such as Ollama or LM Studio, receives the words on your Mac.</li>
   </ul>
   <p>These go straight from your Mac to the service, under your own account with it. The developer never receives them. The service's own privacy policy says how it uses and keeps them, and you can ask the service to delete them.</p>
 
@@ -44,22 +53,22 @@
   <p>Keys that you enter are kept in the macOS Keychain on your Mac. Each is sent only to the service that it belongs to.</p>
 
   <h2>Language Downloads</h2>
-  <p>When you ask for another language, Sotto downloads it from Apple's servers. Apple's privacy policy covers that download.</p>
+  <p>When tinyasr needs a language that is not built in, VoxLens downloads the language pack from Apple's servers in the App Store version. Apple's privacy policy covers that download.</p>
 
   <h2>Crash Reports</h2>
-  <p>If Sotto crashes, it writes a report on your Mac without subtitles, sound, or keys. Sotto never sends it. You can copy it and share it yourself.</p>
+  <p>If VoxLens crashes, it writes a report on your Mac without subtitles, sound, or keys. VoxLens never sends it. You can copy it and share it yourself.</p>
 
   <h2>No Tracking</h2>
-  <p>Sotto has no accounts, analytics, advertising, or tracking.</p>
+  <p>VoxLens has no accounts, analytics, advertising, or tracking.</p>
 
   <h2>Changing Your Mind</h2>
-  <p>To stop using a service, choose another one in Settings or remove it. Deleting Sotto and its data from your Mac removes the settings and the downloaded languages.</p>
+  <p>To stop using a service, choose another one in Settings or remove it. Deleting VoxLens and its data from your Mac removes the settings and the downloaded languages.</p>
 
   <h2>Children</h2>
-  <p>Sotto is not directed at children and does not knowingly collect data from children.</p>
+  <p>VoxLens is not directed at children and does not knowingly collect data from children.</p>
 
   <h2>Changes</h2>
-  <p>If Sotto changes how data is handled, this policy will be updated before the change is released.</p>
+  <p>If VoxLens changes how data is handled, this policy will be updated before the change is released.</p>
 
   <h2>Contact</h2>
   <p>For privacy or support questions, contact:</p>
