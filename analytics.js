@@ -2,7 +2,7 @@
 // Visitors in Europe are asked first. The answer ("yes" or "no") is saved as "analytics" and covers all three pages.
 (() => {
   if (location.hostname !== 'vuon9.github.io') return;
-  const id = 'G-FBKTK0ZF1M', key = 'analytics', title = document.currentScript.dataset.title;
+  const id = 'G-DHVMTMQG5B', key = 'analytics', title = document.currentScript.dataset.title;
   const europe = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|^Asia\/(Nicosia|Famagusta)|^Africa\/Ceuta|^America\/(Cayenne|Guadeloupe|Marigot|Martinique)|^Indian\/(Mayotte|Reunion)/
     .test(Intl.DateTimeFormat().resolvedOptions().timeZone);
   const saved = () => { try { return localStorage.getItem(key); } catch {} };
